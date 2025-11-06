@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Aplicaciones Médicas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            transition: background 1s ease;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .color-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0 30px;
+            flex-wrap: wrap;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+        
+        .color-option.active {
+            transform: scale(1.15);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .app-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .app-icon {
+            height: 180px;
+            background-color: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .app-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .app-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .app-description {
+            margin-bottom: 20px;
+            line-height: 1.5;
+            opacity: 0.8;
+            flex-grow: 1;
+        }
+        
+        .app-link {
+            display: block;
+            text-align: center;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            margin-top: auto;
+        }
+        
+        .app-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gestion de Salud </h1>
+            <p class="subtitle">Control - Medicación-Signos Vitales-Citas Medicas </p>
+            
+            <div class="color-selector">
+                <div class="color-option active" style="background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);" data-color="original"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #0f4c75, #3282b8, #bbe1fa);" data-color="blue"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #1d976c, #38ef7d);" data-color="green"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #8e2de2, #4a00e0);" data-color="purple"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #f46b45, #eea849);" data-color="orange"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #141e30, #243b55);" data-color="dark"></div>
+            </div>
+        </header>
+        
+        <div class="apps-grid">
+            <div class="app-card">
+                <div class="app-icon">📅</div>
+                <div class="app-content">
+                    <h2 class="app-title">Citas Médicas</h2>
+                    <p class="app-description">Sistema de gestión de citas médicas </p>
+                    <a href="https://juanmarino01.github.io/cita_medica/" class="app-link" target="_blank">Acceder a Citas Médicas</a>
+                </div>
+            </div>
+            
+            <div class="app-card">
+                <div class="app-icon">❤️</div>
+                <div class="app-content">
+                    <h2 class="app-title">Control de Signos Vitales</h2>
+                    <p class="app-description">Registro y seguimiento de signos vitales monitoreo continuo de su estado de salud.</p>
+                    <a href="https://juanmarino01.github.io/registro/" class="app-link" target="_blank">Acceder a Control de Signos</a>
+                </div>
+            </div>
+            
+            <div class="app-card">
+                <div class="app-icon">💊</div>
+                <div class="app-content">
+                    <h2 class="app-title">Kardex Consumo Médico</h2>
+                    <p class="app-description">Consumo de medicamentos recursos médicos.</p>
+                    <a href="https://juanmarino01.github.io/kardex-consumo-medico/" class="app-link" target="_blank">Acceder a Kardex</a>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Jsystem-Web - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const colorOptions = document.querySelectorAll('.color-option');
+            
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remover clase activa de todas las opciones
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Agregar clase activa a la opción seleccionada
+                    this.classList.add('active');
+                    
+                    // Obtener el color seleccionado
+                    const color = this.getAttribute('data-color');
+                    
+                    // Cambiar el fondo del body según la opción seleccionada
+                    switch(color) {
+                        case 'original':
+                            document.body.style.background = 'linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d)';
+                            document.body.style.backgroundSize = '400% 400%';
+                            break;
+                        case 'blue':
+                            document.body.style.background = 'linear-gradient(135deg, #0f4c75, #3282b8, #bbe1fa)';
+                            document.body.style.backgroundSize = '400% 400%';
+                            break;
+                        case 'green':
+                            document.body.style.background = 'linear-gradient(135deg, #1d976c, #38ef7d)';
+                            document.body.style.backgroundSize = '400% 400%';
+                            break;
+                        case 'purple':
+                            document.body.style.background = 'linear-gradient(135deg, #8e2de2, #4a00e0)';
+                            document.body.style.backgroundSize = '400% 400%';
+                            break;
+                        case 'orange':
+                            document.body.style.background = 'linear-gradient(135deg, #f46b45, #eea849)';
+                            document.body.style.backgroundSize = '400% 400%';
+                            break;
+                        case 'dark':
+                            document.body.style.background = 'linear-gradient(135deg, #141e30, #243b55)';
+                            document.body.style.backgroundSize = '400% 400%';
+                            break;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
